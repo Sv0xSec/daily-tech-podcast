@@ -1,0 +1,7 @@
+edge-tts>=7.0.0
+google-api-python-client>=2.150.0
+google-auth-oauthlib>=1.2.0
+pillow>=11.0.0
+openai>=1.50.0
+requests>=2.32.0
+feedparser>=6.0.11

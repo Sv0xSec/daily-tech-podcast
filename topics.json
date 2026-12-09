@@ -1,0 +1,74 @@
+{
+  "podcast_title": "Commute Tech & World Briefing",
+  "language": "en",
+  "target_duration_minutes": 30,
+  "voices": {
+    "host1": "en-US-AndrewMultilingualNeural",
+    "host2": "en-US-AvaMultilingualNeural"
+  },
+  "topics": [
+    {
+      "id": "cybersecurity-projects",
+      "name": "Cybersecurity Project & Vulnerability News",
+      "depth": "deep_dive",
+      "enabled": true,
+      "weight": 30,
+      "focus": "Open-source security tools, GitHub security releases, CVEs, exploit writeups, defensive engineering, and kernel/network security research.",
+      "feeds": [
+        "https://www.bleepingcomputer.com/feed/",
+        "https://thehackernews.com/feeds/posts/default",
+        "https://rss.arxiv.org/rss/cs.CR"
+      ]
+    },
+    {
+      "id": "ai-models-and-news",
+      "name": "AI News, New Models & Architectures",
+      "depth": "deep_dive",
+      "enabled": true,
+      "weight": 30,
+      "focus": "New foundation models, benchmarks, inference optimizations, open-weights releases, papers, and technical architectural breakthroughs.",
+      "feeds": [
+        "https://rss.arxiv.org/rss/cs.AI",
+        "https://rss.arxiv.org/rss/cs.CL",
+        "https://huggingface.co/blog/feed.xml"
+      ]
+    },
+    {
+      "id": "ai-tools-and-harnesses",
+      "name": "New Developer Tools & Agent Harness Techniques",
+      "depth": "deep_dive",
+      "enabled": true,
+      "weight": 25,
+      "focus": "Agentic coding harnesses, evaluation frameworks, tool-use patterns, MCP/CLI workflows, memory/context engineering, and developer productivity tools.",
+      "feeds": [
+        "https://hnrss.org/frontpage"
+      ]
+    },
+    {
+      "id": "game-theory",
+      "name": "Game Theory & Strategic Thinking",
+      "depth": "overview",
+      "enabled": true,
+      "weight": 8,
+      "focus": "Accessible explanations of game-theoretic concepts, mechanism design, incentives, or real-world strategic interactions.",
+      "feeds": []
+    },
+    {
+      "id": "geopolitics",
+      "name": "Geopolitics & Global Tech Policy",
+      "depth": "overview",
+      "enabled": true,
+      "weight": 7,
+      "focus": "High-level global events, semiconductor/AI export controls, cyber diplomacy, and macro shifts.",
+      "feeds": [
+        "https://hnrss.org/frontpage"
+      ]
+    }
+  ],
+  "youtube": {
+    "enabled": true,
+    "privacy_status": "unlisted",
+    "category_id": "28",
+    "playlist_id": ""
+  }
+}
