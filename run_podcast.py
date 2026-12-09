@@ -224,11 +224,12 @@ def generate_script(cfg: dict, state: dict, research: dict[str, list[dict]]) -> 
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
     start = raw.find("{")
-    end = raw.rfind("}")
-    if start != -1 and end != -1 and end > start:
-        raw = raw[start : end + 1]
+    if start == -1:
+        print(f"[LLM] finish_reason={choice.finish_reason} raw_preview={raw[:400]!r}", file=sys.stderr)
+        raise RuntimeError(f"Model {model} output did not contain a JSON object.")
     try:
-        return json.loads(raw)
+        parsed, _ = json.JSONDecoder().raw_decode(raw[start:])
+        return parsed
     except json.JSONDecodeError as exc:
         print(f"[LLM] finish_reason={choice.finish_reason} raw_preview={raw[:400]!r}", file=sys.stderr)
         raise exc
