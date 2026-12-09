@@ -273,12 +273,19 @@ def main() -> None:
     pending_script = EPISODES_DIR / "pending_script.json"
     pending_script.write_text(json.dumps(script_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    proc = subprocess.run(
-        [sys.executable, str(BASE_DIR / "build_episode.py"), "--script", str(pending_script)],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(BASE_DIR / "build_episode.py"), "--script", str(pending_script)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except subprocess.CalledProcessError as exc:
+        if exc.stdout:
+            print(exc.stdout)
+        if exc.stderr:
+            print(exc.stderr, file=sys.stderr)
+        raise
     print(proc.stdout)
     build_result = json.loads(proc.stdout)
 

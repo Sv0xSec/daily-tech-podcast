@@ -36,6 +36,21 @@ def save_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+async def _synth_one(text: str, voice: str, out_path: Path, sem: asyncio.Semaphore) -> Path:
+    async with sem:
+        for attempt in range(4):
+            try:
+                comm = edge_tts.Communicate(text, voice)
+                await comm.save(str(out_path))
+                return out_path
+            except Exception as exc:
+                if attempt == 3:
+                    raise
+                await asyncio.sleep(2 ** attempt)
+                print(f"[TTS] Retrying {out_path.name} after error: {exc}", file=sys.stderr)
+    return out_path
+
+
 async def synthesize_segments(
     segments: list[dict],
     voices: dict[str, str],
@@ -44,7 +59,8 @@ async def synthesize_segments(
     """Synthesize each dialogue segment to an MP3 file using edge-tts."""
     seg_dir.mkdir(parents=True, exist_ok=True)
     default_voice = voices.get("host1", "en-US-AndrewMultilingualNeural")
-    paths: list[Path] = []
+    sem = asyncio.Semaphore(4)
+    tasks = []
 
     for idx, seg in enumerate(segments):
         text = (seg.get("text") or "").strip()
@@ -53,11 +69,9 @@ async def synthesize_segments(
         speaker = seg.get("speaker", "host1")
         voice = voices.get(speaker, default_voice)
         out_path = seg_dir / f"seg_{idx:04d}.mp3"
-        comm = edge_tts.Communicate(text, voice)
-        await comm.save(str(out_path))
-        paths.append(out_path)
+        tasks.append(_synth_one(text, voice, out_path, sem))
 
-    return paths
+    return list(await asyncio.gather(*tasks))
 
 
 def concat_mp3(segment_paths: list[Path], out_mp3: Path) -> None:
