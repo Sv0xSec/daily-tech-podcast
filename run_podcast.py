@@ -203,13 +203,28 @@ def generate_script(cfg: dict, state: dict, research: dict[str, list[dict]]) -> 
             {"role": "user", "content": user_prompt},
         ],
         temperature=0.4,
-        max_tokens=8192,
+        max_tokens=16384,
     )
-    raw = (resp.choices[0].message.content or "").strip()
+    choice = resp.choices[0]
+    raw = (choice.message.content or "").strip()
+    if not raw:
+        reasoning = getattr(choice.message, "reasoning_content", "") or ""
+        raise RuntimeError(
+            f"Model {model} returned empty content (finish_reason={choice.finish_reason}, "
+            f"reasoning_len={len(reasoning)}). Try increasing max_tokens or disabling thinking."
+        )
     raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
-    return json.loads(raw)
+    start = raw.find("{")
+    end = raw.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        raw = raw[start : end + 1]
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as exc:
+        print(f"[LLM] finish_reason={choice.finish_reason} raw_preview={raw[:400]!r}", file=sys.stderr)
+        raise exc
 
 
 def send_email(subject: str, summary_md: str, script_data: dict, youtube_url: str | None) -> None:
