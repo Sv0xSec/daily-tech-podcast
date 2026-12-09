@@ -196,15 +196,22 @@ def generate_script(cfg: dict, state: dict, research: dict[str, list[dict]]) -> 
     )
 
     client = OpenAI(base_url=base_url, api_key=api_key)
-    resp = client.chat.completions.create(
-        model=model,
-        messages=[
+    req_kwargs = {
+        "model": model,
+        "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        temperature=0.4,
-        max_tokens=16384,
-    )
+        "temperature": 0.4,
+        "max_tokens": 16384,
+    }
+    try:
+        resp = client.chat.completions.create(
+            **req_kwargs,
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+        )
+    except Exception:
+        resp = client.chat.completions.create(**req_kwargs)
     choice = resp.choices[0]
     raw = (choice.message.content or "").strip()
     if not raw:
