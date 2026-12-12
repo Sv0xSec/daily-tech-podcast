@@ -1,0 +1,21 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro & Breach Confirmation"
+    },
+    {
+      "startTime": 83.439,
+      "title": "December 5 CI Chain to December 9 Outage"
+    },
+    {
+      "startTime": 197.992,
+      "title": "Blast Radius: State Files, Tokens & Scope"
+    },
+    {
+      "startTime": 331.133,
+      "title": "Practitioner Response & Sign-Off"
+    }
+  ]
+}

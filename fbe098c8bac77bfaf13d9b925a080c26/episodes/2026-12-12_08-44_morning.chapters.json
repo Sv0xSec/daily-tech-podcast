@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 59.801,
+      "title": "Cybersecurity: Unpatched Flaws, Active RCEs & Supply Chain"
+    },
+    {
+      "startTime": 745.386,
+      "title": "AI Models: GPT-6.3 Astra, Looped MoE & Synthesis"
+    },
+    {
+      "startTime": 1301.62,
+      "title": "Developer Tools & Harnesses: Verification, Eval Ceilings & Search Smuggling"
+    },
+    {
+      "startTime": 1640.249,
+      "title": "Geopolitics: Quantum Export Controls, NSPM-19 & Transatlantic Friction"
+    },
+    {
+      "startTime": 1916.047,
+      "title": "Game Theory: Iterated Prisoner's Dilemma & Tit-for-Tat"
+    }
+  ]
+}

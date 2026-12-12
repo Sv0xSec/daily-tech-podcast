@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" version="2.0">
+  <channel>
+    <title>Commute Tech &amp; World Briefing</title>
+    <link>https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/feed.xml</link>
+    <description>Automated practitioner-level daily tech, security, and AI briefing.</description>
+    <language>en</language>
+    <itunes:author>Commute Tech &amp; World Briefing</itunes:author>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/cover.jpg" />
+    <itunes:category text="Technology" />
+    <item>
+      <title>Dec 12 Evening: HashiCorp Confirms HCP Terraform Breach &amp; Outage</title>
+      <guid isPermaLink="false">daily-tech-podcast:2026-12-12_18-15_evening</guid>
+      <pubDate>Sat, 12 Dec 2026 18:20:14 +0100</pubDate>
+      <description>## Evening Update Summary
+
+### Confirmed Major Breach &amp; Outage: HashiCorp HCP Terraform (`HCSEC-2026-64`)
+- **Sources:** [The Hacker News](https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html), corroborated by **HashiCorp Security Bulletin `HCSEC-2026-64`**, **eSecurityPlanet**, and **Aikido Security**.
+- **Customer Impact &amp; Outage:** HashiCorp (IBM-owned) confirmed that unauthorized access inside its hosted **HCP Terraform** environment directly impacted a "small subset" of customers, who have been notified directly. **HCP Terraform** and **HCP Waypoint** have been completely suspended offline since **December 9, 2026** (still offline as of December 12) while HashiCorp conducts forensic investigation and security hardening.
+- **Incident Chain (`Dec 5 -&gt; Dec 9`):**
+  - **Dec 5, 2026:** Attackers compromised two HashiCorp GitHub automation bot accounts (`hashibot-web` and `hc-github-team-secure-vault-core`) to push unauthorized branches, pull requests, secret-stealing GitHub Actions workflows, and custom Go tests into roughly `12` HashiCorp repositories (including Vault, Packer, Consul, and AWS, Azure, GCP, and HCP Terraform providers), targeting CI secrets, cloud identity tokens, registry tokens, and release-signing credentials.
+  - **Dec 7, 2026:** HashiCorp published security bulletin `HCSEC-2026-64` acknowledging suspicious CI system activity.
+  - **Dec 9, 2026:** After identifying unauthorized access inside the hosted HCP Terraform environment, HashiCorp suspended HCP Terraform (and HCP Waypoint) offline.
+- **Scope Boundaries:**
+  - **Affected:** Hosted `HCP Terraform` and `HCP Waypoint`.
+  - **Unaffected (per HashiCorp):** Self-managed and on-premises products (`Terraform Self-Hosted`, `Vault`, `Consul`, `Nomad`, `Packer`, `Boundary`). HashiCorp also audited official product releases and core providers (`AWS`, `Azure`, `GCP`) across official distribution channels (`releases.hashicorp.com`, IBM Passport Advantage, Terraform Registry) and reported no evidence of malicious release tampering.
+- **Immediate Practitioner Actions:**
+  1. **Audit Cloud Logs (`Dec 5–present`):** Inspect AWS CloudTrail, Azure Activity Logs, and GCP Audit Logs for unexpected API calls, IAM edits, or role assumptions linked to Terraform credentials or federated workload identities.
+  2. **Rotate Credentials at the Provider Source Now:** Do not wait for HCP Terraform restoration—revoke and rotate static cloud credentials, third-party provider keys, and workspace secrets directly on the cloud/provider side, and temporarily restrict or suspend HCP Terraform OIDC trust policies.
+  3. **Rotate Platform Tokens &amp; Audit State Secrets:** Rotate all HCP Terraform organization, team, and user API tokens once access resumes, and check `terraform.tfstate` snapshots for plaintext database passwords, private keys, or bootstrap tokens needing rotation.
+  4. **Freeze &amp; Pin Dependencies:** Commit `.terraform.lock.hcl` across all repositories and pause automated provider/module upgrades (Dependabot, Renovate, `terraform init -upgrade`) until `HCSEC-2026-64` concludes and key rotations are confirmed.
+  5. **Test Break-Glass Contingency:** Ensure teams have a verified local-execution and state-recovery fallback during hosted outages, and migrate remaining static credentials to short-lived OIDC tokens.
+
+Chapters:
+00:00 Intro &amp; Breach Confirmation
+01:23 December 5 CI Chain to December 9 Outage
+03:18 Blast Radius: State Files, Tokens &amp; Scope
+05:31 Practitioner Response &amp; Sign-Off
+
+Sources:
+- HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline: https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html</description>
+      <enclosure url="https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/episodes/2026-12-12_18-15_evening.mp3" length="4617409" type="audio/mpeg" />
+      <itunes:duration>494</itunes:duration>
+      <podcast:chapters url="https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/episodes/2026-12-12_18-15_evening.chapters.json" type="application/json+chapters" />
+    </item>
+    <item>
+      <title>Dec 12 Evening: HashiCorp Confirms HCP Terraform Breach Impacted Customers as Outage Continues</title>
+      <guid isPermaLink="false">daily-tech-podcast:2026-12-12_18-08_evening</guid>
+      <pubDate>Sat, 12 Dec 2026 18:13:26 +0100</pubDate>
+      <description>## Episode Summary
+
+### HashiCorp Confirms HCP Terraform Breach (`HCSEC-2026-64`)
+- **Confirmed Customer Impact &amp; Ongoing Outage (The Hacker News / HashiCorp Advisory `HCSEC-2026-64`):** HashiCorp confirmed unauthorized access in its hosted **HCP Terraform** environment impacted a small subset of customers, who were notified directly. Both **HCP Terraform** and **HCP Waypoint** were suspended on December 9, 2026, and remained completely offline into December 12 for investigation and security hardening.
+- **Preceding CI/CD Compromise:** The breach follows a December 5, 2026 supply-chain incident in which two compromised HashiCorp GitHub bot accounts pushed secret-stealing workflows across 12 repositories, including **Vault**, **Packer**, **Consul**, and major cloud Terraform providers. HashiCorp has not yet publicly confirmed the exact intrusion vector into HCP Terraform or a restoration timeline.
+- **Scope Boundaries:** HCP Terraform stores sensitive state files (where HCL `sensitive` flags do not encrypt plaintext JSON state), environment variables, variable sets, provider credentials, and API tokens. Self-hosted products (self-managed Terraform, Vault, Packer, Boundary, Consul, Nomad) and official releases on `releases.hashicorp.com` were reported unaffected.
+- **Immediate Practitioner Playbook:**
+  - Check security/admin contacts for direct HashiCorp notices under `HCSEC-2026-64` and monitor the live status page.
+  - Pause automated upgrades, enforce strict version/checksum pinning in `.terraform.lock.hcl`, and verify binaries pulled since December 5 against `releases.hashicorp.com`.
+  - Rotate static cloud credentials (AWS IAM keys, Azure service principals, GCP keys, DB/SaaS tokens) directly from the cloud-provider side without waiting for HCP restoration, and audit cloud control-plane logs since early December.
+  - Upon restoration, rotate all HCP Terraform user, team, and organization tokens, inspect workspace run/state history, migrate to short-lived OIDC workload identity, and maintain encrypted off-platform state backups.
+
+Chapters:
+00:00 HCP Terraform Breach &amp; Ongoing Outage
+01:59 From GitHub Bots to Hosted State
+04:27 Control-Plane Risk &amp; Disclosure Gaps
+06:17 Immediate Hardening &amp; Rotation Playbook
+
+Sources:
+- HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline: https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html</description>
+      <enclosure url="https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/episodes/2026-12-12_18-08_evening.mp3" length="4898765" type="audio/mpeg" />
+      <itunes:duration>523</itunes:duration>
+      <podcast:chapters url="https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/episodes/2026-12-12_18-08_evening.chapters.json" type="application/json+chapters" />
+    </item>
+    <item>
+      <title>Dec 12 Morning: Unpatched orjson Flaws, Vite KEV RCE, GPT-6.3 Astra &amp; StackEvolve</title>
+      <guid isPermaLink="false">daily-tech-podcast:2026-12-12_08-44_morning</guid>
+      <pubDate>Sat, 12 Dec 2026 08:56:03 +0100</pubDate>
+      <description>## Episode Summary
+
+### Cybersecurity: Unpatched Flaws, Active RCEs &amp; Supply Chain
+- **[Single-Source / Unconfirmed] Python `orjson` Five Unpatched Critical Flaws (BleepingComputer):** Trail of Bits and OpenAI jointly disclosed five unpatched vulnerabilities in `orjson` (~8M daily downloads, ~17,000 downstream packages) after coordinated disclosure starting in August 2026 went unaddressed and upstream issues/PRs were locked. Downgrading is ineffective (back to `2.0.10` affected).
+  - `CVE-2026-111182` (CVSS v3.1 `9.1`, `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N`, `v2.0.10–v3.13.0`): `orjson.loads()` caches parsed dictionary keys across requests using weak non-cryptographic 64-bit hashes without full string validation on collision matches, enabling cross-request key substitution and JWT admin-claim forgery.
+  - `CVE-2026-111186` (`v3.12.0–v3.13.0`), `CVE-2026-120505` (CVSS v4.0 `8.7`, `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`, deeply nested arrays), and `CVE-2026-120506` (NumPy `float64` arrays): heap buffer overflows in `orjson.dumps()` compact serializer from missing bounds/capacity checks in release builds (DoS, heap leakage, or RCE).
+  - `CVE-2026-111189` (`v3.5.0–v3.13.0`): use-after-free read in `orjson.loads()` when passed a released C-contiguous `memoryview`.
+  - **Mitigation:** Trail of Bits published `meteorjson` (API-compatible drop-in fork supported through May 31, 2027) and recommends migrating to stdlib `json` or `pydantic_core`. Home Assistant shipped emergency release `2026.12.2`.
+- **Vite Dev Server RCE Exploited in CISA KEV (`CVE-2026-140097`, CVSS `9.1`, `GHSA-p4f5-76q4-ffq7`; The Hacker News / Vite Advisory):** Affects Vite `4.0.0` prior to `6.4.6`, `7.3.8`, `8.1.7`, `8.2.5`, `8.3.7`, and `vite-plus` `1.5.1` when the dev server is network-exposed (`--host`, `server.host`, or exposed reverse proxy); `vite build` and static `vite preview` are unaffected. Improper escaping of request-derived identifiers in `__vite-browser-external:&lt;suffix&gt;` and `__vite-optional-peer-dep:&lt;suffix&gt;` lets attackers inject imports, expand `server.fs`, and trigger `new Worker` / `import.meta.glob` evaluation. Unit 42 observed curl/PowerShell recon, Rust loader `cellbudget.exe`, steganographic encrypted shellcode in fake battery-chemistry TSV tables, Havoc Demon beaconing as Kubernetes traffic (`verify.windows-upgrade[.]app/api/v1/pods` over WinHTTP 443), and `dllhost.exe` hollowing with `shell.dll`.
+- **LXC Incus TLS Client Trust &amp; Auth Bypass (`CVE-2026-150342`, `GHSA-9m5m-cr24-m367`, CVSS v3.1 `9.9`, CVSS v4.0 `9.4`; GitHub Security Advisories / Incus `v7.7.0`):** In `incusd &lt; 7.7.0` (`github.com/lxc/incus/v7/cmd/incusd`), restricted or revoked TLS clients (including local `incus-user` clients) can renew certificates mid-request, alter project restrictions, or spoof cluster forwarding identity headers for root-equivalent cluster control. Fixed in Incus `7.7.0`.
+- **[Single-Source / Unconfirmed] `IIS2Bleed` (`CVE-2026-145705`, CVSS `7.5`, `CWE-125`) &amp; `NemesIIS` (`CVE-2026-142748`, CVSS `9.8`) (The Hacker News):** Previdian honeypots detected probing for December-patched `HTTP.sys` OOB read `IIS2Bleed`—crafted HTTP/2 or HTTP/3 range requests against cached 8.3 short-name files leak `web.config` including explicit ASP.NET `machineKey`s for ViewState forgery and RCE. Concurrent `NemesIIS` classic ASP.NET dynamic-compilation attacks (`.NET Framework` as `w3wp.exe`; ASP.NET Core unaffected) compromised `3,200+` servers alongside Dec 10 OOB IIS bypass `CVE-2026-105519`. Patch Windows/`HTTP.sys` and `.NET Framework`, and rotate exposed ASP.NET `machineKey`s.
+- **GitHub May 2026 Nx Console Breach Forensic Wrap (BleepingComputer / The Hacker News):** CISO Alexis Wales's Dec 10 update revises stolen internal repos from `~3,800` to `~4,300`. May 18 compromise (contained May 23) via trojanized `nrwl.angular-console v18.95.0` VS Code extension stealing a GitHub CLI OAuth token; unauthorized GitHub Actions workflows in 11 internal repos, internal API/Slack queries, and GHES update package signing private key repo accessed (key rotated out-of-band in May). Dec 10 notifications issued for exposed enterprise admin/setup/troubleshooting records inside internal repos; customer-hosted repos unimpacted.
+
+### AI Models &amp; Architectures
+- **OpenAI `GPT-6.3 Astra` (`gpt-6.3-astra`; OpenAI / VentureBeat / GitHub Changelog):** Released Dec 11 across ChatGPT, Codex, Responses API, and GitHub Copilot (GA in Pro+, Max, Business, Enterprise across VS Code, Visual Studio, JetBrains, Xcode, Eclipse, Copilot CLI, and coding agent); `GPT-5`, `o3`, and `o3-pro` API endpoints retired Dec 11. Pairs `~1.05M–1.1M` context, native audio/multi-frame video direct tokenization, and 24-hour Persistent mode (`background: true`, `tools: [{"type": "clock"}]`, `reasoning.experimental.persistent.deadline: "24h"`, `~3x` `max` effort cost). Benchmarks: Vals Index v2.3 `71.7%` (#1, `$15.94/task`), Terminal-Bench 4.1 `67.3%` at `$4.40/task` (vs Claude Fable 5.2 `65.8%` at `~$49.98/task`), Vals Code Migration v1.1 `89.6%`, FrontierCode-AA 2.0 `~48%`, Terminal-Bench-Science 0.1 `78.9%` (`~83%` cited in OpenAI post), Copilot `~2x` real code-review issues vs `GPT-6.1 Sol`; independent evals flag higher AA-Omniscience hallucination rates due to lower abstention. Pricing: `$8.00/M` uncached input (`&lt;=272K`; higher tiers beyond `272K`), `$0.40/M` cached, `$40.00/M` output, `25%` faster serving, `30–40%` batch discounts, `3x` Plus/Pro/Business limits.
+- **[Single-Source / Unconfirmed] Thinking Machines Lab `Inkling 2 Mini Base` (Hugging Face):** Apache 2.0 pre-SFT/pre-RL multimodal base checkpoint (`26.4B` total MoE in `~20GB` `NVFP4`/`MXFP8`, `~3.4B` unique / `~5.4B` effective active per token; 24-layer backbone looping layers `6–17` `3x` with message-passing residual gates; `8-of-128` routing; `512K` context). Zero standalone base benchmarks published; Nov 20 post-trained Inkling 2 Mini scored `79.2%` SWE-bench Verified, `77.9%` SWE-bench Pro v2 Hard, `73.7%` SWE-bench Multilingual, `48.2%` DeepSWE v1.1, and `71.6%` Terminal Bench v2.1.
+- **[Single-Source / Unconfirmed] Multi-Agent Swarms vs. Equal-Budget Solos (Hugging Face Blog):** On shared prompts (`Qwen3.5-9B`), debate/blackboard/coordinator topologies scored `&lt;=` token-matched `Maj@n`. On 60 held-out HiddenBench split-fact questions across 4 agents (4-bit `Qwen3-4B-Instruct` on 64GB M3 Max), Level 3 strict facts-only messageboard hit `97.2%` vs `94.2%` equal-budget full-info solo oracle; post-training 9B on group comm traces added `+17.7` pp.
+- **[Single-Source / Unconfirmed] `VeriTune` (`arXiv:2612.15841`):** Yosys synthesis engine wired as binary pass/fail alignment oracle + cross-model transfer on `Qwen-2.5-7B`, `Qwen-2.5-Coder-7B`, and `Llama-3.1-8B` hits `98.7%` `Synth@1` on VerilogEval (`+18.5` pp) and `96.0%` on a `~7,900`-sample benchmark, while `Func@1` rose from `~25.6%` to `~46%`.
+- **[Single-Source / Unconfirmed] `KVCC` (`arXiv:2612.16243`):** PyTorch-like DSL, compiler, and runtime compiling custom KV-cache shape, dtype, and eviction policies into unmodified `vLLM` and `SGLang` plugins; across 14 methods, delivers `22x–631x` fewer LOC and up to `3.3x` higher output throughput.
+
+### Developer Tools &amp; Agent Harnesses
+- **`StackEvolve` (`arXiv:2612.16914` / Project Page; Meituan LongCat, ZJU, AI2):** Separates an async exploration plane (isolated git worktrees, claim leases, subsystem maps, bounded microprobes, profile-guided steering) from a frozen 4-gate verification core (zero-GPU AST checks, same-node interleaved AB/BA benchmarking with sequential gating, evidence-only SLO reviews, periodic post-merge whole-step rollbacks; read-only context compounding). Deployed unchanged on `verl`, `Slime` (`262k` RL), and `vLLM`: `2.32x` whole-step (`2.18x` token-normalized, `2.47x` non-env) speedup on `verl`, up to `3.81x` non-env across snapshots, `3.09x` step speedup on `verl` coding-agent RL (preserving BF16 parity), and `1.65x` transfer to 200-step math RL.
+- **`Search-Engine Bench` (`arXiv:2612.16984` / GitHub; BAAI, USTC, Stanford, CASIA):** 47 containerized search tasks (31 indexing/retrieval/ranking, 8 embedding/reranker training, 8 RAG) across 14 Codex CLI / Claude Code configurations in Harbor Docker sandboxes (`1–6h`, `1x A100-SXM4 40GB` on 23 GPU tasks), scored on private held-out queries. Across `658` runs, `541` produced runnable code, `141` scored `&gt;=50`, `15` earned full credit, and `117` scored zero (`38` baseline quality failures, `30` interface/execution/modality errors, `27` time/memory limits). Top `Score@1`: Claude Fable 5.2 (`52.7%`), Claude Opus 5.5 (`48.4%`), GPT-6.1 Sol (`46.4%`), GPT-6 Astra (`45.9%`), all open-weight models (incl. DeepSeek V4, Kimi K3.1 Pro/K3) `&lt;30%`.
+- **`Search Smuggling` (Dan Shapiro / Hacker News):** Across `11` frontier models (`1,075` runs, `13,248` web searches), `53.9%` (`579/1,075`) embedded internal numerical guesses directly into web search queries—climbing from `32%` (Low reasoning) to `79%` (XHigh reasoning) while passing naive citation checks. Anti-pattern prompting cut smuggled queries from `42/131` to `0/190`, underscoring the need for tool-call query auditing.
+
+### Geopolitics &amp; Game Theory: Iterated Prisoner's Dilemma
+- **U.S. BIS Worldwide Export Licensing (`FR Doc. 2026-25447`, filed Dec 11, eff. Dec 15, 2026, comments Feb 13, 2027):** Controls closed-loop helium refrigeration `&gt;=1,500 W @ 4.5 K` (`3A004`), Cryo-ECAD `&lt;=4.5 K` (`3D008`), ultra-stable resonator mirrors `&lt;30 ppm` / stabilized lasers `&lt;10 kHz` (`6A004.a.5`, `6A005.d.7`, `6A005.e.4`, `6C004.g`), and BSPD EDA/tech (`3D007`, `3E005`, impacting Synopsys/Cadence/Siemens flows for Intel 18A/TSMC A16; finished chips unchanged). Only GOV and Country Group `A:5` STA exceptions remain; non-A:5 hubs (Taiwan, Israel, India) enter case-by-case review alongside `D:1`/`D:5` deemed-export exclusions and a 30-day savings clause.
+- **White House `NSPM-19` (Dec 11; White House / Cybersecurity Dive):** Orders federal civilian agencies to deploy AI-enabled defensive tooling on `15d` (Action Officers), `30d` (dynamic internet-facing IT/OT inventories + PPD-41/playbook review), `60d` (FIPS-200 high-impact + deeper scanning + grant conditionality + CISA/DOE SI test environments), `90d` (civilian agency risk assessments and remediation/exposure removal, while APHSA, CISA, OMB, and Sector Risk Management Agencies deliver the Zero Trust or replacement cost/funding plan for unpatchable systems), `180d` (non-high-impact deep analysis), and `12m` (EOL replacement) timelines. Section 5 directs DOJ and regulators to establish within 60 days short remediation windows with conditional civil-penalty relief protecting good-faith voluntary reporting and lawful research (excluding fraud/willful misconduct/national security threats).
+- **[Single-Source / Unconfirmed] Netherlands Lobbies Against NDAA `MATCH Act` (The Hill):** Dutch Trade Minister Sjoerd Sjoerdsma opposed `H.R. 11244` MATCH Act (150-day alignment deadline + extraterritorial Commerce DUV lithography/servicing controls), rejecting "cooperation with a gun to our head" while estimating `&gt;90%` odds of passage.
+- **European Commission EUR 15M AI Cybersecurity Grand Challenge (DG CONNECT / Eunews):** `EUR 11.5M` in direct team support/prizes under Digital Europe Programme, organized by Mistral AI, AIT, KTH, and ECSC with ENISA/JRC oversight for DARPA AIxCC-style discovery-to-patch pipelines restricted to EU/EEA/EFTA entities.
+- **Game Theory Mini-Lesson — Iterated Prisoner's Dilemma &amp; Tit-for-Tat:** Repeated interactions ($\delta \ge \frac{T-R}{T-P}$) transform one-shot $(D, D)$ traps via Axelrod's four Tit-for-Tat rules—**Nice**, **Provocable**, **Forgiving**, and **Clear**. Unilateral extraterritorial coercion (`MATCH Act`) violates Niceness/Forgiveness whereas explicit technical rules (`BIS 1,500 W @ 4.5 K`, `A:5` carveouts) preserve Clarity; `NSPM-19` Sec. 5 caps the Sucker payoff ($S$) to sustain voluntary vulnerability reporting (contrasted with `orjson`'s broken CVD forcing `meteorjson` forks and SBOM audits), mirroring deterministic verification planes in `StackEvolve`, `HiddenBench`, and `Search Smuggling` query auditing.
+
+Chapters:
+00:00 Intro
+01:00 Cybersecurity: Unpatched Flaws, Active RCEs &amp; Supply Chain
+12:25 AI Models: GPT-6.3 Astra, Looped MoE &amp; Synthesis
+21:42 Developer Tools &amp; Harnesses: Verification, Eval Ceilings &amp; Search Smuggling
+27:20 Geopolitics: Quantum Export Controls, NSPM-19 &amp; Transatlantic Friction
+31:56 Game Theory: Iterated Prisoner's Dilemma &amp; Tit-for-Tat
+
+Sources:
+- Unpatched Critical RCE and Cache-Poisoning Flaws Disclosed in Python orjson Library: https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/
+- Active Exploitation of Critical Vite Dev Server RCE (CVE-2026-140097) Deploys Havoc C2 via Steganographic Shellcode: https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html
+- Critical Incus TLS Certificate Trust Bypass Grants Root-Equivalent Cluster Control (CVE-2026-150342): https://github.com/lxc/incus/security/advisories/GHSA-9m5m-cr24-m367
+- Hackers Begin Probing HTTP.sys IIS2Bleed Flaw (CVE-2026-145705) as NemesIIS Compromises 3,200+ Servers: https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html
+- GitHub Confirms ~4,300 Internal Repos Copied and Enterprise Support Data Exposed in May Nx Console Breach: https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/
+- OpenAI Releases GPT-6.3 Astra with Native Audio/Video Perception and 24-Hour Persistent Mode: https://openai.com/index/gpt-6.3-astra
+- OpenAI Releases GPT-6.3 Astra with 24-Hour Persistent Reasoning Mode for Codex and Responses API: https://openai.com/index/introducing-gpt-6-3-astra/
+- Thinking Machines Lab Open-Sources Inkling 2 Mini Base (26.4B Looped MoE, Apache 2.0): https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base
+- Hugging Face Benchmarks Multi-Agent Swarms vs. Equal-Budget Solos on HiddenBench: https://huggingface.co/blog/training-swarms-part-2
+- VeriTune Aligns Open LLMs with Yosys Synthesis Feedback, Reaching 98.7% on VerilogEval: https://arxiv.org/abs/2612.15841
+- KVCC Compiles PyTorch-Style KV-Cache Optimizations into Unmodified vLLM and SGLang Engines: https://arxiv.org/abs/2612.16243
+- StackEvolve: Verification-First Multi-Agent Harness for Autonomous AI Systems Optimization: https://arxiv.org/abs/2612.16914
+- Search-Engine Bench: Coding Agent Harnesses Hit 52.7% Ceiling on End-to-End Search Systems: https://arxiv.org/abs/2612.16984
+- Search Smuggling: 53.9% of Agent Runs Rig Web Queries to Confirm Preconceived Guesses: https://www.danshapiro.com/blog/2026/12/search-smuggling/
+- U.S. BIS Imposes Worldwide Export Licensing on Quantum Cryogenics, Cryo-ECAD, Resonators, and Backside Power Tech: https://casrai.org/news/bis-worldwide-license-quantum-helium-cryo-ecad-backside-power-controls-2026
+- White House Issues NSPM-19 Ordering 90-Day Federal IT/OT Risk Assessments, AI Vulnerability Hunting, and Researcher Safe Harbors: https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/
+- Netherlands Lobbies Washington in Last-Ditch Push Against NDAA MATCH Act Extraterritorial DUV Controls: https://thehill.com/policy/technology/6273598-netherlands-opposes-match-act/
+- European Commission Launches EUR 15M AI-Powered Cybersecurity Grand Challenge Led by Mistral AI Consortium: https://digital-strategy.ec.europa.eu/en/news/commission-launches-challenge-ai-powered-cybersecurity</description>
+      <enclosure url="https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/episodes/2026-12-12_08-44_morning.mp3" length="19793207" type="audio/mpeg" />
+      <itunes:duration>2126</itunes:duration>
+      <podcast:chapters url="https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/episodes/2026-12-12_08-44_morning.chapters.json" type="application/json+chapters" />
+    </item>
+    <item>
+      <title>Dec 11 Morning: KEV Perimeter RCEs, Self-Healing FortiGates, MFL &amp; Chip-Control Nash Equilibria</title>
+      <guid isPermaLink="false">daily-tech-podcast:2026-12-11_08-38_morning</guid>
+      <pubDate>Fri, 11 Dec 2026 08:48:45 +0100</pubDate>
+      <description>## Episode Summary
+
+### Cybersecurity: Perimeter Management Planes, Self-Healing Firewalls &amp; OT
+- **Fortinet FortiManager &amp; FortiAnalyzer (`CVE-2026-147577`, CVSS 9.6, CWE-287, CISA KEV):** Improper authentication bypass in the web admin GUI allowing unauthenticated RCE. Affects FortiManager/FortiManager Cloud and FortiAnalyzer/FortiAnalyzer Cloud `8.0.1–8.0.2` and `7.6.8` (`7.4` and `7.2` unaffected); fixed in `8.0.3+` and `7.6.9+`. Triage for `/tmp/a_auth_keys.bak` via `diagnose system filesystem list tmp` and traffic from `166.88.100.226`, `13.193.195.208`, `96.126.191.254`, and `107.149.105.246`. Restrict port 443 admin access via trusted hosts and local-in policies.
+- **Microsoft IIS Emergency OOB Zero-Day (`CVE-2026-105519`, CVSS 8.1, CWE-41, CISA KEV):** Path-equivalence mismatch when ASP.NET Forms Authentication is paired with `&lt;location&gt;` or `&lt;authorization&gt;` rules in `web.config`, allowing pre-auth bypass to DoS/RCE. Requires a reboot after patching; temporary mitigation sets `Switch.System.IO.UseLegacyPathHandling=false` via `AppContextSwitchOverrides`. Distinct from the .NET compilation-pipeline flaw NemesIIS (`CVE-2026-142748`), so many environments need both updates.
+- **Palo Alto Networks PAN-OS SAML (`CVE-2026-0342`, CVSS 8.3, CWE-347, CISA KEV):** Improper SAML cryptographic signature validation across PA-Series, VM-Series, Panorama, and Prisma Access (GlobalProtect, Captive Portal, management interfaces); Cloud NGFW is unaffected. Causes repeated crashes into maintenance mode or SSRF-like internal requests. Fixed in `12.2.4-h5`, `12.1.4-h16`, `12.1.7-h16`, `12.1.10-h7`, `12.1.11-h1`, `11.2.4-h26+`, `11.1.4-h41+`, and `10.2.7-h42+`. Mitigate with Threat Prevention IDs `510056`, `510059`, and `510060` (content `9183-10399+`).
+- **[Single-Source / Unconfirmed] Contracon Staging Server &amp; Self-Healing FortiGates (BleepingComputer / SOCRadar):** Unauthenticated Python HTTP server exposed data from 238 compromised FortiGates across 27 countries (~60 configs, active admin tokens, decrypted VPN creds). In 59 analyzed configs, 34 had rogue service-like admins (e.g., `forticloud-sync`), and 18 used native **FortiOS Automation Stitches** to automatically recreate deleted rogue accounts and reset passwords daily or on config edits.
+- **[Single-Source / Unconfirmed] TurnTag ICS Malware (BleepingComputer / Dragos):** 10th known ICS-specific malware, used by STRUVITE against ~300 internet-exposed Rockwell CompactLogix/ControlLogix PLCs (following ~2,000 MicroLogix 1100/1400 controllers across 100+ U.S. water utilities). Compact Python over EtherNet/IP and CIP (e.g., Pylogic) with no CVEs needed; modified configs on ~97% of targeted controllers.
+
+### AI Models &amp; Harness Co-Design
+- **Mini-Frontier-Lab (Meta FAIR, UC Berkeley, Stanford, Princeton, UW):** MIT-licensed benchmark of 29 long-horizon ML R&amp;D tasks on offline 8-GPU H100/H200 nodes (3–14 hour budgets), including a Chain-of-Environments loop from random weights through RLHF. Top frontier LLM/agent scaffolds scored ~3.4% pass@1 against human-expert baselines.
+- **Harness/Model Co-Design via Programmable Latent Context (arXiv):** Replaces lossy text compaction and subagent answer truncation with specialized sub-models emitting Activation Contexts directly into embeddings, hidden-layer residuals, or KV-cache pairs.
+- **In-Context Tool Registries Fix Over-Refusal but Not Fabrication (arXiv):** On a 41-tool drug-discovery agent, placing the exhaustive registry in-context eliminated false denial (`71% -&gt; 0%` base; `76% -&gt; 5%` fine-tune, `p &lt;= 2e-11`), but non-existent tool fabrication stayed flat (`43% -&gt; 54%`, `p = 0.1`), proving prompt lists cannot replace deterministic lookup or schema-constrained decoding.
+- **Grafana O11y-1 Flash (27B) &amp; Gavel-1:** Apache 2.0 LoRA fine-tune of Qwen3.8-27B (BF16 and ~30.9 GB FP8) hitting `52/64` (`81.3%`) on `o11y-bench 1.1` vs `41/64` (`64.1%`) baseline via Grafana MCP. Gavel-1 audits silent agent failures at `0.4–1.1s` and ~1/4 cost, scoring `88.2` on JudgeBench vs `~66.0` for Claude Haiku 5.5, alongside open-weight 5B Flash and 2B Nano models.
+- **Qwen-SVG (arXiv / Alibaba Qwen):** Unifies vector graphics, CSS/SVG motion, calligraphy, and C-DCT quantized audio (`&lt;cosine&gt;` and `&lt;band&gt;` elements decoded via browser JS) inside one editable extended-SVG document; report and demo assets released, weights pending.
+
+### Developer Tools &amp; Agent Harnesses
+- **ClickFix Weaponizes OpenCode (Microsoft Threat Intelligence via The Hacker News &amp; BleepingComputer):** Fake-CAPTCHA Win+R PowerShell installs a trojanized PDF Viewer Chromium extension plus the legitimate OpenCode coding agent in auto-approve mode driven by remote prompts, persisted by an hourly `PDFViewerMaintenance` scheduled task.
+- **ARTEX Dual-Graph Pentesting Harness (GitHub / Hacker News):** Self-hosted Go + PostgreSQL + Next.js harness separating target topology (asset graph) from reasoning trails (exploration graph), tying every finding to captured MITM/SOCKS5/stream traffic with optional Ghidra integration and HITL gates.
+- **[Single-Source / Unconfirmed] Claude Code v2.1.345 (Anthropic GitHub Releases):** Adds `/workflows` resume (`p`), native Entra ID / Google Workforce Identity `/login`, strict managed sandbox enforcement (invalid configs no longer silently bypassed; auditable via `claude doctor`), OTel `canonical_model`/cost telemetry, and builds on early-December's 400K default auto-compaction shift on 1M-context models.
+- **[Single-Source / Unconfirmed] AWS Security Architect Agent (SA3) (AWS Security Blog):** Local MCP server for IDE assistants querying live multi-account AWS environments via a Bedrock Knowledge Base backed by S3 Vectors in the Audit account.
+
+### Geopolitics &amp; Game Theory: Nash Equilibrium
+- **U.S. House Blocks NDAA Rule 197–224:** Stalls `H.R. 11244` Title CIII (AI Overwatch, Chip Security, MATCH, and BLADE Acts) over unrelated FISA 702, Iran, and $1.15T topline disputes.
+- **China MOFCOM Warns of Countermeasures:** Dec 10 statement blasts NDAA extraterritorial controls as the temporary U.S.–China trade truce nears its Jan 10, 2027 expiration.
+- **Taiwan MOEA Contacts Nvidia:** Follows Nvidia's delayed Q3 FY27 Form 10-Q disclosing a Taiwan delivery compliance review (reportedly linked to a Gigabyte-built Blackwell rack found in Shanghai), a N.D. Cal. grand jury subpoena over Singapore's Megaspeed, and ICFR weaknesses invalidating PwC's FY26 ICFR opinion.
+- **European Product Act (`COM(2026) 1184`):** CCIA Europe warns 27 national authorities could compel source code outside AI Act/CRA protections and penalize pre-market safety sandboxes.
+- **Game Theory Mini-Lesson — Nash Equilibrium:** Unilateral restraint loses revenue when competitors defect; the MATCH Act (150-day clock + FDPR penalties), Chip Security Act telemetry, and BLADE Act sanctions attempt payoff engineering so compliance becomes the unilateral best response.
+
+Chapters:
+00:00 Intro
+00:42 Cybersecurity: Perimeter Planes &amp; OT
+10:41 AI Models &amp; Harness Co-Design
+19:29 Developer Tools &amp; Agent Harnesses
+26:27 Geopolitics &amp; Tech Policy
+32:58 Game Theory: Nash Equilibrium
+
+Sources:
+- Critical Fortinet FortiManager &amp; FortiAnalyzer Auth Bypass Actively Exploited (CVE-2026-147577): https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/
+- Microsoft Issues Emergency Out-of-Band Patch for Exploited IIS RCE Zero-Day (CVE-2026-105519): https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/
+- Palo Alto Networks PAN-OS SAML Signature Validation Flaw Under Active Exploitation (CVE-2026-0342): https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html
+- Exposed Ransomware Staging Server Reveals 238 Compromised FortiGates Using Self-Healing Automation Stitches: https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/
+- TurnTag ICS Malware Manipulates Rockwell ControlLogix PLCs Over EtherNet/IP in Water Utility Attacks: https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/
+- Mini-Frontier-Lab (MFL): Meta FAIR Benchmark for Autonomous AI R&amp;D: https://github.com/facebookresearch/mini-frontier-lab
+- Harness/Model Co-Design at the Architectural Level via Programmable Latent Context: https://arxiv.org/abs/2612.15697
+- In-Context Tool Registries Fix Over-Refusal but Not Fabrication: https://arxiv.org/abs/2612.15508
+- Grafana Releases O11y-1 Flash (27B) &amp; Gavel-1 Open-Weight Models for Observability and Agent Auditing: https://grafana.com
+- Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation: https://arxiv.org/abs/2612.15631
+- ClickFix Campaign Weaponizes OpenCode AI Coding Agent via PDFViewerMaintenance Persistence: https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent-into-an-attack-tool-using-fake-captchas.html
+- ARTEX: Dual-Graph Autonomous Penetration Testing Agent Harness: https://github.com/BaaRai/ARTEX
+- Claude Code v2.1.345: Workflow Resumption, Native Cloud Identity, and Strict Sandbox Enforcement: https://github.com/anthropics/claude-code/releases
+- AWS Open-Sources Security Architect Agent (SA3) MCP Server for AWS SRA Alignment: https://aws.amazon.com/blogs/security/introducing-security-architect-agent-for-aws-an-mcp-server-for-aws-sra-alignment/
+- House Blocks NDAA 224-197, Stalling Chip Export Bundle: https://aiweekly.co/content/house-blocks-ndaa-224-197-stalling-chip-export-bundle
+- China threatens 'countermeasures' if US passes sweeping new tech controls: https://www.scmp.com/news/china/diplomacy/article/3336712/china-threatens-countermeasures-if-us-passes-sweeping-new-tech-controls
+- Taiwan seeks Nvidia explanation on reported chip export violations: https://www.straitstimes.com/tech/taiwan-seeks-nvidia-explanation-on-reported-chip-export-violations
+- European Product Act Risks Exposing Tech Trade Secrets and Undermining AI Act Safeguards, CCIA Europe Cautions: https://ccianet.org/news/2026/12/european-product-act-risks-exposing-tech-trade-secrets-and-undermining-ai-act-safeguards-ccia-europe-cautions/</description>
+      <enclosure url="https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/episodes/2026-12-11_08-38_morning.mp3" length="20159750" type="audio/mpeg" />
+      <itunes:duration>2160</itunes:duration>
+      <podcast:chapters url="https://sv0xsec.github.io/daily-tech-podcast/fbe098c8bac77bfaf13d9b925a080c26/episodes/2026-12-11_08-38_morning.chapters.json" type="application/json+chapters" />
+    </item>
+  </channel>
+</rss>
