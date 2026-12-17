@@ -1,0 +1,21 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "HCP Terraform Breach & Ongoing Outage"
+    },
+    {
+      "startTime": 119.475,
+      "title": "From GitHub Bots to Hosted State"
+    },
+    {
+      "startTime": 267.087,
+      "title": "Control-Plane Risk & Disclosure Gaps"
+    },
+    {
+      "startTime": 377.187,
+      "title": "Immediate Hardening & Rotation Playbook"
+    }
+  ]
+}

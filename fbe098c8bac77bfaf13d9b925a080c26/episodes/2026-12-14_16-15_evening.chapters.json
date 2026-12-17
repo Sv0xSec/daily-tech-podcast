@@ -1,0 +1,21 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 76.569,
+      "title": "DeepSeek-V4.1-Flash-1214: Open Weights & Agentic Gains"
+    },
+    {
+      "startTime": 326.267,
+      "title": "Zotero MCP Server PyPI Supply-Chain Hijack"
+    },
+    {
+      "startTime": 543.788,
+      "title": "Practitioner Action Items & Source Verification"
+    }
+  ]
+}

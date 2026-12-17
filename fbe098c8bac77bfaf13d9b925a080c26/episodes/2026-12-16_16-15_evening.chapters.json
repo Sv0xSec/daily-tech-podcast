@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 51.929,
+      "title": "SAP NetWeaver SAML Bypass (CVE-2026-120017)"
+    },
+    {
+      "startTime": 212.856,
+      "title": "Redis GitHub & CI/CD Hijack"
+    },
+    {
+      "startTime": 335.807,
+      "title": "GitLab ExifTool RCE (CVE-2026-151084)"
+    },
+    {
+      "startTime": 471.622,
+      "title": "Action Checklist & Source Verification"
+    }
+  ]
+}

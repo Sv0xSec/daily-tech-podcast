@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 75.204,
+      "title": "Cybersecurity: Supply-Chain Control Planes, fastcore & SoftSeal"
+    },
+    {
+      "startTime": 747.661,
+      "title": "AI Models & Architectures: Skydive, ProgInf, TAME & SCAR"
+    },
+    {
+      "startTime": 1246.281,
+      "title": "Developer Tools & Agent Harnesses: ARD, AutoRaters, Lean 4 & Nubank MCP"
+    },
+    {
+      "startTime": 1699.845,
+      "title": "Geopolitics: Nvidia China Halt, Miami G20 & Cyber Sanctions"
+    },
+    {
+      "startTime": 2027.653,
+      "title": "Game Theory: Vickrey Auctions & Compute Allocation"
+    }
+  ]
+}

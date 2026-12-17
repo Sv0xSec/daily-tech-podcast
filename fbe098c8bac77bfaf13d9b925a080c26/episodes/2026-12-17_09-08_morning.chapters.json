@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 55.662,
+      "title": "Cybersecurity: Dirty Wrap Linux Kernel Root Exploit, Cisco ASA & FortiWeb KEVs"
+    },
+    {
+      "startTime": 420.488,
+      "title": "AI Models & Inference: Hydra 1 Flash, Gemini Live Duplex & Titanium, vLLM MI355X & Frames"
+    },
+    {
+      "startTime": 1133.294,
+      "title": "Developer Tools & Harnesses: Claude Code MCP Events, GitHub Autofix & Harness Research"
+    },
+    {
+      "startTime": 1494.381,
+      "title": "Geopolitics: $31B+ Chip Diversion Probe, Mixed Export Signals & UN Agentic Rules"
+    },
+    {
+      "startTime": 1760.007,
+      "title": "Game Theory: Cheap Talk & Credible Commitments"
+    }
+  ]
+}

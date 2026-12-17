@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 65.781,
+      "title": "Cybersecurity: MediaTek Wi-Fi 0-Day, MCP Traversal & Single-Source Advisories"
+    },
+    {
+      "startTime": 757.775,
+      "title": "AI Architectures: 4-Bit RL, Silent Expert Death & MoE Speedups"
+    },
+    {
+      "startTime": 1575.677,
+      "title": "Developer Tools & Harnesses: Decision Models, Virtualized Writes & Hybrid Monitors"
+    },
+    {
+      "startTime": 2051.977,
+      "title": "Geopolitics: Miami G20 AI Impasse, Chip Controls & CISA 2015"
+    },
+    {
+      "startTime": 2314.851,
+      "title": "Game Theory: Mechanism Design & Fixing Broken Payoffs"
+    }
+  ]
+}

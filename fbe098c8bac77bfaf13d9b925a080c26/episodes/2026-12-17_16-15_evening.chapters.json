@@ -1,0 +1,21 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 62.666,
+      "title": "PHP 8.2–8.6 Critical Security Releases"
+    },
+    {
+      "startTime": 390.33,
+      "title": "SAP NetWeaver SAML Bypass (CVE-2026-120017)"
+    },
+    {
+      "startTime": 545.197,
+      "title": "Action Checklist & Source Verification"
+    }
+  ]
+}

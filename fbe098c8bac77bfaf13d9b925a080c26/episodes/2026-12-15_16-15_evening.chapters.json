@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 65.561,
+      "title": "Citrix NetScaler SVM Auth Bypass (CVE-2026-141110)"
+    },
+    {
+      "startTime": 237.987,
+      "title": "NemesIIS Autohunt Worm & ASP.NET RCE (CVE-2026-142748)"
+    },
+    {
+      "startTime": 418.457,
+      "title": "Sakana Code & Fugu Max v2 Orchestrator"
+    },
+    {
+      "startTime": 587.853,
+      "title": "Evening Action Items & Source Check"
+    }
+  ]
+}

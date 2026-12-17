@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 41.716,
+      "title": "Cybersecurity: Perimeter Planes & OT"
+    },
+    {
+      "startTime": 640.527,
+      "title": "AI Models & Harness Co-Design"
+    },
+    {
+      "startTime": 1168.71,
+      "title": "Developer Tools & Agent Harnesses"
+    },
+    {
+      "startTime": 1587.029,
+      "title": "Geopolitics & Tech Policy"
+    },
+    {
+      "startTime": 1977.601,
+      "title": "Game Theory: Nash Equilibrium"
+    }
+  ]
+}

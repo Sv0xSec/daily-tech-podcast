@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 95.976,
+      "title": "Cybersecurity: Oracle24Shell, KEVs, Bex CI & Weak Nonces"
+    },
+    {
+      "startTime": 845.503,
+      "title": "AI Models & Architectures: Nemotron Decision, Kumo Tabular, HappyOyster & SkillRefiner"
+    },
+    {
+      "startTime": 1522.499,
+      "title": "Developer Tools & Agent Harnesses: Copilot Fusion, Anthropic 43K, context-mode & FLEx"
+    },
+    {
+      "startTime": 2094.351,
+      "title": "Geopolitics: Doral G20 Talks, Sub-2nm Lock, France Cyber Law & Treasury Sanctions"
+    },
+    {
+      "startTime": 2373.378,
+      "title": "Game Theory: Spence Signaling & Costly Signals"
+    }
+  ]
+}
